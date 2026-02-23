@@ -25,6 +25,7 @@
                    value="{{ $barang->nama_barang }}">
         </div>
 
+
         <div class="mb-3">
             <label>Harga Barang</label>
             <input type="number"

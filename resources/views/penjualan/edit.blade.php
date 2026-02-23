@@ -7,10 +7,16 @@
             <div class="card">
                 <div class="card-header">Edit Penjualan</div>
                 <div class="card-body">
-
-                    <form action="{{ route('penjualan.update', $penjualan->PenjualanID) }}" method="post">
+@if ($errors->any())
+    <div class="alert alert-danger">
+        @foreach ($errors->all() as $error)
+            <div>{{ $error }}</div>
+        @endforeach
+    </div>
+@endif
+                    <form action="{{ route('penjualan.update', $penjualan->PenjualanID) }}" method="POST">
                         @csrf
-                        @method()
+                        @method('PUT')
 
                         <div class="form-group mb-3">
                             <label>No Pelanggan</label>
@@ -23,8 +29,8 @@
                         <div class="form-group mb-3">
                             <label>Tangggal Penjualan</label>
                             <input type="date"
-                                   class="form-control"
                                    name="tanggal_penjualan"
+                                   class="form-control"
                                    value="{{ old('tanggal_penjualan', $penjualan->tanggal_penjualan) }}">
                         </div>
 

@@ -4,14 +4,18 @@
 <div class="container-fluid px-4"> 
 
     <div class="card shadow-sm">
-        <div class="card-header d-flex justify-content-between align-items-center">
-            <h5 class="mb-0">Data Penjualan</h5>
+        <div class="card-header fw-bold">
+            Data Penjualan
+        </div>
+
+            <div class="card-body">
+
+            <div class="d-flex justify-content-end mb-3">
             <a href="{{ route('penjualan.create') }}" class="btn btn-secondary btn-sm">
                 Tambah
             </a>
         </div>
 
-        <div class="card-body">
             <table class="table table-bordered table-striped">
                 <thead class="table-light">
                     <tr>
@@ -33,11 +37,10 @@
 
                             <form action="{{ route('penjualan.destroy', ['id' => $item->PenjualanID]) }}"
                                   method="POST"
-                                  class="d-inline">
+                                  style="display:inline;">
                                 @csrf
                                 @method('DELETE')
-                                <button class="btn btn-danger btn-sm"
-                                        onclick="return confirm('Yakin hapus data?')">
+                                <button type="submit" class="btn btn-danger btn-sm">
                                     Delete
                                 </button>
                             </form>

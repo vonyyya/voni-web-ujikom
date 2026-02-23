@@ -10,7 +10,7 @@ class PenjualanController extends Controller
 {
     public function index()
     {
-        $penjualan = Penjualan::with('penjualan')->paginate(5);
+        $penjualan = Penjualan::paginate(5);
         return view('penjualan.index', compact('penjualan'));
     }
 
@@ -25,16 +25,17 @@ class PenjualanController extends Controller
 public function store(Request $request)
 {
     $request->validate([
-        'no_pelanggan' => 'required|exists:pelanggan,PelangganID',
+        'no_pelanggan' => 'required',
+        
         'tanggal_penjualan' => 'required|date',
     ]);
 
     Penjualan::create([
-        'PelangganID' => $request->no_pelanggan,
-        'TanggalPenjualan' => $request->tanggal_penjualan,
+        'no_pelanggan' => $request->no_pelanggan,
+        'tanggal_penjualan' => $request->tanggal_penjualan,
     ]);
 
-    return redirect()->route('penjualan.create')
+    return redirect()->route('penjualan.index')
         ->with('success', 'Penjualan berhasil disimpan');
 }
 
@@ -51,7 +52,7 @@ public function store(Request $request)
     {
         $request->validate([
             'no_pelanggan' => 'required|numeric',
-            'tanggal_penjualan' => 'required|numeric',
+            'tanggal_penjualan' => 'required|date',
         ]);
 
         $penjualan = Penjualan::findOrFail($id);

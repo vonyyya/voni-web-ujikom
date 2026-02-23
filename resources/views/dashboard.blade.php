@@ -2,7 +2,6 @@
 
 @section('content')
 <div class="container">
-    <h2 class="mb-4">Dashboard</h2>
 
     <div class="row">
         <div class="col-md-4">
